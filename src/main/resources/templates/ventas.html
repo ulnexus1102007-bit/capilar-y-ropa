@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Ventas | Capilar y Ropa</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<header class="topbar">
+    <a class="brand" th:href="@{/productos}"><span class="brand-mark small">CR</span><span>Capilar <b>&</b> Ropa</span></a>
+    <nav class="top-nav" aria-label="Navegación principal">
+        <a th:href="@{/admin}">Panel admin</a>
+        <a th:href="@{/productos}">Inventario</a>
+        <a class="active" th:href="@{/ventas}">Ventas</a>
+    </nav>
+    <form th:action="@{/logout}" method="post"><button class="button quiet" type="submit">Cerrar sesión</button></form>
+</header>
+<main class="layout">
+    <section class="intro">
+        <div><p class="eyebrow">REGISTRO DE VENTAS</p><h1>Ventas</h1><p class="muted">Registra una venta y el inventario se actualizará automáticamente.</p></div>
+        <div class="counter"><strong th:text="${#lists.size(ventas)}">0</strong><span>ventas registradas</span></div>
+    </section>
+    <div class="alert success" th:if="${mensaje}" th:text="${mensaje}"></div>
+    <div class="alert error" th:if="${error}" th:text="${error}"></div>
+    <section class="panel form-panel">
+        <div class="panel-heading"><div><p class="eyebrow">NUEVA VENTA</p><h2>Datos de la venta</h2></div><span class="step">01</span></div>
+        <form th:action="@{/ventas}" method="post" class="product-form">
+            <div class="field field-wide"><label for="productoId">Producto</label>
+                <select id="productoId" name="productoId" required th:disabled="${#lists.isEmpty(productos)}">
+                    <option value="" selected disabled>Selecciona un producto</option>
+                    <option th:each="producto : ${productos}" th:value="${producto.id}"
+                            th:text="${producto.nombre + ' — stock: ' + producto.stock + ' — $ ' + #numbers.formatDecimal(producto.precio, 1, 'POINT', 2, 'COMMA')}"></option>
+                </select>
+                <small class="field-error" th:if="${#lists.isEmpty(productos)}">No hay productos con stock. Registra productos o actualiza su inventario.</small>
+            </div>
+            <div class="field"><label for="cantidad">Cantidad vendida</label><input id="cantidad" name="cantidad" type="number" min="1" step="1" placeholder="1" required th:disabled="${#lists.isEmpty(productos)}"></div>
+            <div class="form-actions"><button class="button primary" type="submit" th:disabled="${#lists.isEmpty(productos)}">Registrar venta <span aria-hidden="true">→</span></button></div>
+        </form>
+    </section>
+    <section class="panel table-panel">
+        <div class="panel-heading"><div><p class="eyebrow">HISTORIAL</p><h2>Ventas registradas</h2></div><span class="step">02</span></div>
+        <div class="table-wrap" th:if="${!#lists.isEmpty(ventas)}">
+            <table><thead><tr><th>Factura</th><th>Fecha</th><th>Producto</th><th>Cantidad</th><th>Precio unitario</th><th>Total</th></tr></thead>
+                <tbody><tr th:each="venta : ${ventas}"><td><a class="invoice-link" th:href="@{/ventas/{id}/factura(id=${venta.id})}" th:text="${venta.codigoFactura}"></a></td><td th:text="${venta.fechaFormato}"></td><td class="product-name" th:text="${venta.producto.nombre}"></td><td><span class="stock" th:text="${venta.cantidad}"></span></td><td th:text="${'$ ' + #numbers.formatDecimal(venta.precioUnitario, 1, 'POINT', 2, 'COMMA')}"></td><td class="product-name" th:text="${'$ ' + #numbers.formatDecimal(venta.total, 1, 'POINT', 2, 'COMMA')}"></td></tr></tbody>
+            </table>
+        </div>
+        <div class="empty-state" th:if="${#lists.isEmpty(ventas)}"><span class="empty-icon">＋</span><strong>Aún no hay ventas</strong><p>Las ventas que registres aparecerán aquí.</p></div>
+    </section>
+</main>
+</body>
+</html>

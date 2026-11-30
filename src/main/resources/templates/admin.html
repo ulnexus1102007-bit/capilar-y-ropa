@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Panel administrador | Capilar y Ropa</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<header class="topbar">
+    <a class="brand" th:href="@{/admin}"><span class="brand-mark small">CR</span><span>Capilar <b>&</b> Ropa</span></a>
+    <nav class="top-nav" aria-label="Navegación principal">
+        <a class="active" th:href="@{/admin}">Panel admin</a>
+        <a th:href="@{/productos}">Inventario</a>
+        <a th:href="@{/ventas}">Ventas</a>
+    </nav>
+    <form th:action="@{/logout}" method="post"><button class="button quiet" type="submit">Cerrar sesión</button></form>
+</header>
+<main class="layout dashboard-layout">
+    <section class="intro">
+        <div><p class="eyebrow">RESUMEN GENERAL</p><h1>Panel de administración</h1><p class="muted">Consulta el estado del inventario y las ventas del negocio.</p></div>
+        <a class="button primary" th:href="@{/ventas}">Registrar venta <span aria-hidden="true">→</span></a>
+    </section>
+    <section class="metric-grid" aria-label="Indicadores">
+        <article class="metric-card"><span class="metric-label">Productos</span><strong th:text="${totalProductos}">0</strong><span class="metric-caption">referencias en inventario</span></article>
+        <article class="metric-card"><span class="metric-label">Unidades disponibles</span><strong th:text="${unidadesEnStock}">0</strong><span class="metric-caption">unidades en stock</span></article>
+        <article class="metric-card"><span class="metric-label">Ventas registradas</span><strong th:text="${totalVentas}">0</strong><span class="metric-caption">comprobantes guardados</span></article>
+        <article class="metric-card revenue-card"><span class="metric-label">Ingresos acumulados</span><strong th:text="${'$ ' + #numbers.formatDecimal(ingresos, 1, 'POINT', 2, 'COMMA')}">$ 0,00</strong><span class="metric-caption">suma de las ventas registradas</span></article>
+    </section>
+    <div class="dashboard-columns">
+        <section class="panel table-panel">
+            <div class="panel-heading"><div><p class="eyebrow">ATENCIÓN</p><h2>Stock bajo</h2></div><span class="step" th:text="${#lists.size(stockBajo)}">0</span></div>
+            <div class="table-wrap" th:if="${!#lists.isEmpty(stockBajo)}">
+                <table><thead><tr><th>Producto</th><th>Categoría</th><th>Unidades</th></tr></thead>
+                    <tbody><tr th:each="producto : ${stockBajo}"><td class="product-name" th:text="${producto.nombre}"></td><td th:text="${producto.categoria}"></td><td><span class="stock low-stock" th:text="${producto.stock}"></span></td></tr></tbody>
+                </table>
+            </div>
+            <div class="empty-state compact" th:if="${#lists.isEmpty(stockBajo)}"><strong>Todo bien</strong><p>No hay productos con 5 unidades o menos.</p></div>
+        </section>
+        <section class="panel table-panel">
+            <div class="panel-heading"><div><p class="eyebrow">ACTIVIDAD RECIENTE</p><h2>Últimas ventas</h2></div><a class="text-link" th:href="@{/ventas}">Ver todas</a></div>
+            <div class="table-wrap" th:if="${!#lists.isEmpty(ventasRecientes)}">
+                <table><thead><tr><th>Factura</th><th>Producto</th><th>Total</th></tr></thead>
+                    <tbody><tr th:each="venta : ${ventasRecientes}"><td><a class="invoice-link" th:href="@{/ventas/{id}/factura(id=${venta.id})}" th:text="${venta.codigoFactura}"></a></td><td class="product-name" th:text="${venta.producto.nombre}"></td><td th:text="${'$ ' + #numbers.formatDecimal(venta.total, 1, 'POINT', 2, 'COMMA')}"></td></tr></tbody>
+                </table>
+            </div>
+            <div class="empty-state compact" th:if="${#lists.isEmpty(ventasRecientes)}"><strong>Aún no hay ventas</strong><p>Las ventas registradas aparecerán aquí.</p></div>
+        </section>
+    </div>
+</main>
+</body>
+</html>

@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="${'Factura ' + venta.codigoFactura + ' | Capilar y Ropa'}">Factura | Capilar y Ropa</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body class="invoice-page">
+<main class="invoice-shell">
+    <div class="invoice-toolbar"><a class="text-link" th:href="@{/ventas}">← Volver a ventas</a><button class="button primary" type="button" onclick="window.print()">Imprimir factura</button></div>
+    <article class="invoice-paper">
+        <header class="invoice-header">
+            <div><div class="brand invoice-brand"><span class="brand-mark">CR</span><span>Capilar <b>&</b> Ropa</span></div><p class="muted">Comprobante de venta</p></div>
+            <div class="invoice-id"><span>FACTURA</span><strong th:text="${venta.codigoFactura}">V-000001</strong><small th:text="${venta.fechaFormato}"></small></div>
+        </header>
+        <div class="invoice-divider"></div>
+        <p class="eyebrow">DETALLE DE LA VENTA</p>
+        <div class="table-wrap">
+            <table><thead><tr><th>Descripción</th><th>Precio unitario</th><th>Cantidad</th><th>Total</th></tr></thead>
+                <tbody><tr><td class="product-name" th:text="${venta.producto.nombre}"></td><td th:text="${'$ ' + #numbers.formatDecimal(venta.precioUnitario, 1, 'POINT', 2, 'COMMA')}"></td><td th:text="${venta.cantidad}"></td><td class="product-name" th:text="${'$ ' + #numbers.formatDecimal(venta.total, 1, 'POINT', 2, 'COMMA')}"></td></tr></tbody>
+            </table>
+        </div>
+        <div class="invoice-total"><span>Total pagado</span><strong th:text="${'$ ' + #numbers.formatDecimal(venta.total, 1, 'POINT', 2, 'COMMA')}"></strong><small>Valor expresado en pesos colombianos (COP)</small></div>
+        <footer class="invoice-footer">Gracias por tu compra.</footer>
+    </article>
+</main>
+</body>
+</html>
