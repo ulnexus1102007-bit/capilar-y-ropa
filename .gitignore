@@ -1,6 +1,7 @@
 target/
 data/*.mv.db
 data/*.trace.db
+data/uploads/
 .idea/
 *.iml
 

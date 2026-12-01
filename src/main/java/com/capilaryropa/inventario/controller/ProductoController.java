@@ -2,6 +2,7 @@ package com.capilaryropa.inventario.controller;
 
 import com.capilaryropa.inventario.model.Producto;
 import com.capilaryropa.inventario.repository.ProductoRepository;
+import com.capilaryropa.inventario.service.ImagenStorageService;
 import jakarta.validation.Valid;
 import java.util.List;
 import java.util.Locale;
@@ -11,14 +12,17 @@ import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.multipart.MultipartFile;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 @Controller
 public class ProductoController {
     private final ProductoRepository productos;
+    private final ImagenStorageService imagenes;
 
-    public ProductoController(ProductoRepository productos) {
+    public ProductoController(ProductoRepository productos, ImagenStorageService imagenes) {
         this.productos = productos;
+        this.imagenes = imagenes;
     }
 
     @GetMapping("/")
@@ -63,13 +67,21 @@ public class ProductoController {
 
     @PostMapping("/productos")
     public String guardar(@Valid Producto producto, BindingResult errores, Model model,
+                          @RequestParam(value = "imagen", required = false) MultipartFile imagen,
                           RedirectAttributes redirectAttributes) {
         if (errores.hasErrors()) {
             model.addAttribute("productos", productos.findAll());
             return "productos";
         }
-        productos.save(producto);
-        redirectAttributes.addFlashAttribute("mensaje", "Producto guardado correctamente.");
+        try {
+            producto.setImagenUrl(imagenes.guardar(imagen));
+            productos.save(producto);
+            redirectAttributes.addFlashAttribute("mensaje", "Producto guardado correctamente.");
+        } catch (IllegalArgumentException | IllegalStateException error) {
+            model.addAttribute("productos", productos.findAll());
+            model.addAttribute("errorImagen", error.getMessage());
+            return "productos";
+        }
         return "redirect:/productos";
     }
 }

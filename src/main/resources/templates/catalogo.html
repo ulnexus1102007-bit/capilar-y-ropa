@@ -52,9 +52,10 @@
         <div class="catalog-grid" id="productCards" th:if="${!#lists.isEmpty(productos)}">
             <article class="catalog-card" th:each="producto, iter : ${productos}">
                 <div class="product-art" th:classappend="${' art-tone-' + (iter.index % 4)}">
-                    <span class="product-art-index" th:text="${'0' + (iter.index + 1)}">01</span>
-                    <span class="product-art-letter" th:text="${#strings.substring(producto.categoria, 0, 1)}">C</span>
-                    <span class="product-art-ring ring-a"></span><span class="product-art-ring ring-b"></span>
+                    <img class="catalog-product-image" th:if="${!#strings.isEmpty(producto.imagenUrl)}" th:src="${producto.imagenUrl}" th:alt="${'Foto de ' + producto.nombre}" loading="lazy">
+                    <span class="product-art-index" th:if="${#strings.isEmpty(producto.imagenUrl)}" th:text="${'0' + (iter.index + 1)}">01</span>
+                    <span class="product-art-letter" th:if="${#strings.isEmpty(producto.imagenUrl)}" th:text="${#strings.substring(producto.categoria, 0, 1)}">C</span>
+                    <span class="product-art-ring ring-a" th:if="${#strings.isEmpty(producto.imagenUrl)}"></span><span class="product-art-ring ring-b" th:if="${#strings.isEmpty(producto.imagenUrl)}"></span>
                     <span class="product-category" th:text="${producto.categoria}">Cuidado</span>
                 </div>
                 <div class="product-card-info">

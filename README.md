@@ -29,7 +29,7 @@ Los datos se mantienen al cerrar la aplicación y se guardan en `data/inventario
 
 ## Desplegar en Vercel
 
-El archivo `Dockerfile.vercel` empaqueta la aplicación Java para Vercel. En el proyecto de Vercel conecta una base de datos PostgreSQL de Neon y define `APP_USER` y `APP_PASSWORD` con credenciales propias antes del despliegue de producción. La conexión `DATABASE_URL` de Neon se adapta automáticamente a JDBC y PostgreSQL.
+El archivo `Dockerfile.vercel` empaqueta la aplicación Java para Vercel. Configura `SUPABASE_DB_URL` con la cadena PostgreSQL de Supabase, `SUPABASE_URL` y `SUPABASE_SERVICE_ROLE_KEY` para guardar las fotos en Supabase Storage. El bucket público `productos` se crea al iniciar si todavía no existe. Define `APP_USER` y `APP_PASSWORD` con credenciales propias antes del despliegue. Guarda las claves únicamente como variables de entorno privadas en Vercel.
 
 Desde esta carpeta, con Vercel CLI autenticado y el proyecto enlazado:
 
@@ -37,4 +37,4 @@ Desde esta carpeta, con Vercel CLI autenticado y el proyecto enlazado:
 vercel deploy --prod
 ```
 
-En Vercel, la base de datos y las sesiones se comparten entre instancias para conservar el inventario, las ventas y el inicio de sesión.
+En producción, PostgreSQL y las sesiones JDBC conservan el inventario, las ventas y el inicio de sesión entre instancias. Las fotos se guardan en Storage y cada producto conserva la URL de su imagen.

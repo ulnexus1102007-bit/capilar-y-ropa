@@ -25,11 +25,13 @@
     <div class="alert success" th:if="${mensaje}" th:text="${mensaje}"></div>
     <section class="panel form-panel">
         <div class="panel-heading"><div><p class="eyebrow">NUEVO REGISTRO</p><h2>Datos del producto</h2></div><span class="step">01</span></div>
-        <form th:action="@{/productos}" th:object="${producto}" method="post" class="product-form">
+        <form th:action="@{/productos}" th:object="${producto}" method="post" enctype="multipart/form-data" class="product-form">
             <div class="field"><label for="nombre">Nombre del producto</label><input id="nombre" th:field="*{nombre}" placeholder="Ej. Shampoo hidratante" required><small class="field-error" th:errors="*{nombre}"></small></div>
             <div class="field"><label for="categoria">Categoría</label><input id="categoria" th:field="*{categoria}" placeholder="Ej. Cuidado capilar" required><small class="field-error" th:errors="*{categoria}"></small></div>
             <div class="field"><label for="precio">Precio (COP)</label><input id="precio" th:field="*{precio}" type="number" min="0.01" step="0.01" placeholder="0" required><small class="field-error" th:errors="*{precio}"></small></div>
             <div class="field"><label for="stock">Cantidad en stock</label><input id="stock" th:field="*{stock}" type="number" min="0" step="1" placeholder="0" required><small class="field-error" th:errors="*{stock}"></small></div>
+            <div class="field field-wide image-upload-field"><label for="imagen">Foto del producto <span class="optional-label">OPCIONAL</span></label><input id="imagen" name="imagen" type="file" accept="image/png,image/jpeg,image/webp,image/gif"><small class="upload-hint">JPG, PNG, WEBP o GIF · máximo 5 MB</small><img id="imagenPreview" class="image-preview" alt="Vista previa del producto" hidden></div>
+            <div class="alert error form-alert" th:if="${errorImagen}" th:text="${errorImagen}"></div>
             <div class="form-actions"><button class="button primary" type="submit">Guardar producto <span aria-hidden="true">→</span></button></div>
         </form>
     </section>
@@ -44,5 +46,6 @@
     </section>
     <footer>Los registros se guardan en la base de datos local de esta aplicación.</footer>
 </main>
+<script th:src="@{/js/admin-product.js}" defer></script>
 </body>
 </html>
