@@ -1,6 +1,6 @@
 # Capilar y Ropa — Control de inventario
 
-Aplicación web en Java para iniciar sesión como administrador, consultar un panel de resumen, registrar productos y ventas, y ver/imprimir una factura por venta. Cada venta revisa el stock disponible con bloqueo transaccional y descuenta las unidades; el historial y las facturas se guardan en una base de datos H2 local persistente, dentro de `data/`.
+Aplicación web en Java con una vitrina pública de productos y un área privada de administración. La vitrina tiene búsqueda, filtro por categoría, vista de tarjetas y tabla. El administrador consulta el panel, registra productos y ventas, y ve/imprime una factura por venta. Cada venta revisa el stock disponible con bloqueo transaccional y descuenta las unidades; el historial y las facturas se guardan en una base de datos H2 local persistente, dentro de `data/`.
 
 ## Requisitos
 
@@ -15,7 +15,7 @@ Desde esta carpeta, en PowerShell:
 mvn spring-boot:run
 ```
 
-Después abre <http://localhost:8080>.
+Después abre <http://localhost:8080> para ver el catálogo público. El panel privado del administrador está en <http://localhost:8080/admin>.
 
 El acceso inicial es `admin` con contraseña `Admin123!`. Antes de usarlo fuera de tu computadora, define credenciales propias en PowerShell y vuelve a iniciar la aplicación:
 

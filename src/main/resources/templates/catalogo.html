@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#244638">
+    <title>Catálogo | Capilar y Ropa</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body class="catalog-page">
+<header class="catalog-nav">
+    <a class="catalog-brand" th:href="@{/catalogo}" aria-label="Capilar y Ropa, inicio">
+        <span class="brand-stamp">C<span>&</span>R</span>
+        <span class="catalog-brand-name">CAPILAR <i>&</i> ROPA<small>BEAUTY · STYLE · DAILY</small></span>
+    </a>
+    <nav><a class="catalog-nav-link active" th:href="@{/catalogo}">Colección</a><a class="catalog-admin-link" th:href="@{/login}">Acceso administrador <span>↗</span></a></nav>
+</header>
+
+<main>
+    <section class="catalog-hero">
+        <div class="hero-orbit orbit-one"></div><div class="hero-orbit orbit-two"></div>
+        <div class="hero-copy">
+            <p class="catalog-kicker"><span></span> UNA TIENDA, MUCHAS FORMAS DE SER</p>
+            <h1>Tu rutina.<br><em>Tu estilo.</em></h1>
+            <p class="hero-description">Encuentra esos pequeños favoritos que hacen que cada día se sienta un poco más tuyo.</p>
+            <a class="hero-cta" href="#coleccion">Explorar productos <span>↓</span></a>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+            <div class="art-sun"></div><div class="art-arch"><div class="art-bottle"><span>CR</span><i></i></div><div class="art-fabric"></div></div>
+            <div class="art-caption">CUIDADO + ESTILO<br><b>EN EQUILIBRIO</b></div>
+            <div class="art-sticker">ELIGE<br>LO QUE<br>TE MUEVE</div>
+        </div>
+        <div class="hero-footnote"><span>01 / DESCUBRE</span><span>HECHO PARA TU DÍA A DÍA</span></div>
+    </section>
+
+    <section class="catalog-main" id="coleccion">
+        <div class="collection-heading">
+            <div><p class="catalog-kicker dark-kicker">LA COLECCIÓN</p><h2>Encuentra tu próximo <em>favorito</em></h2><p>Productos seleccionados para acompañar tu día.</p></div>
+            <div class="collection-stats"><div><strong th:text="${totalCatalogo}">0</strong><span>productos</span></div><i></i><div><strong th:text="${totalCategorias}">0</strong><span>categorías</span></div></div>
+        </div>
+
+        <form class="catalog-filters" th:action="@{/catalogo}" method="get">
+            <label class="search-box"><span aria-hidden="true">⌕</span><input type="search" name="busqueda" placeholder="Busca por nombre o categoría" th:value="${busqueda}" aria-label="Buscar productos"></label>
+            <label class="category-select"><span>Categoría</span><select name="categoria" aria-label="Filtrar por categoría"><option value="">Todas</option><option th:each="opcion : ${categorias}" th:value="${opcion}" th:text="${opcion}" th:selected="${opcion == categoriaSeleccionada}"></option></select></label>
+            <button class="filter-submit" type="submit">Buscar <span>→</span></button>
+            <a class="clear-filters" th:if="${!#strings.isEmpty(busqueda) or !#strings.isEmpty(categoriaSeleccionada)}" th:href="@{/catalogo}">Limpiar</a>
+            <div class="view-switch" role="group" aria-label="Vista del catálogo"><button type="button" class="view-button active" data-view="cards" aria-label="Ver productos en tarjetas" aria-pressed="true">▦</button><button type="button" class="view-button" data-view="table" aria-label="Ver productos en tabla" aria-pressed="false">☷</button></div>
+        </form>
+
+        <div class="catalog-result-line"><span><b th:text="${#lists.size(productos)}">0</b> productos para descubrir</span><span class="availability-note"><i></i> Disponibilidad actual</span></div>
+
+        <div class="catalog-grid" id="productCards" th:if="${!#lists.isEmpty(productos)}">
+            <article class="catalog-card" th:each="producto, iter : ${productos}">
+                <div class="product-art" th:classappend="${' art-tone-' + (iter.index % 4)}">
+                    <span class="product-art-index" th:text="${'0' + (iter.index + 1)}">01</span>
+                    <span class="product-art-letter" th:text="${#strings.substring(producto.categoria, 0, 1)}">C</span>
+                    <span class="product-art-ring ring-a"></span><span class="product-art-ring ring-b"></span>
+                    <span class="product-category" th:text="${producto.categoria}">Cuidado</span>
+                </div>
+                <div class="product-card-info">
+                    <div class="product-card-title"><h3 th:text="${producto.nombre}">Producto</h3><span class="availability-dot" title="Disponible"></span></div>
+                    <div class="product-card-bottom"><span>DISPONIBLE</span><strong th:text="${'$ ' + #numbers.formatDecimal(producto.precio, 1, 'POINT', 2, 'COMMA')}">$ 0,00</strong></div>
+                </div>
+            </article>
+        </div>
+
+        <div class="catalog-table-wrap" id="productTable" th:if="${!#lists.isEmpty(productos)}" hidden>
+            <table class="catalog-table"><thead><tr><th>Producto</th><th>Categoría</th><th>Disponibilidad</th><th class="price-column">Precio (COP)</th></tr></thead>
+                <tbody><tr th:each="producto : ${productos}"><td class="catalog-table-name" th:text="${producto.nombre}"></td><td><span class="table-category" th:text="${producto.categoria}"></span></td><td><span class="table-availability"><i></i> Disponible</span></td><td class="catalog-price" th:text="${'$ ' + #numbers.formatDecimal(producto.precio, 1, 'POINT', 2, 'COMMA')}"></td></tr></tbody>
+            </table>
+        </div>
+
+        <div class="catalog-empty" th:if="${#lists.isEmpty(productos)}"><span>✳</span><h3>No encontramos productos</h3><p>Prueba con otra búsqueda o categoría.</p><a th:href="@{/catalogo}">Ver toda la colección</a></div>
+    </section>
+
+    <section class="catalog-note"><span class="note-star">✳</span><div><p class="catalog-kicker">UN DETALLE PARA TI</p><h2>Lo cotidiano también<br><em>puede sentirse especial.</em></h2></div><p>La disponibilidad se actualiza con el inventario de la tienda. Para conocer más, visita nuestro punto de venta.</p></section>
+</main>
+<footer class="catalog-footer"><a class="catalog-brand" th:href="@{/catalogo}"><span class="brand-stamp">C<span>&</span>R</span><span class="catalog-brand-name">CAPILAR <i>&</i> ROPA<small>BEAUTY · STYLE · DAILY</small></span></a><span>Una selección para sentirte bien, todos los días.</span><a th:href="@{/login}">Administrar tienda ↗</a></footer>
+<script th:src="@{/js/catalogo.js}" defer></script>
+</body>
+</html>
