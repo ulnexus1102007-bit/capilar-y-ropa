@@ -7,3 +7,4 @@ data/uploads/
 
 .vercel
 .env*
+public/config.js

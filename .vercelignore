@@ -1,0 +1,7 @@
+.git
+.vercel
+target
+data
+src
+pom.xml
+Dockerfile.vercel

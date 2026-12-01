@@ -1,7 +1,0 @@
-.git
-.vercel
-target
-data/*.mv.db
-data/*.trace.db
-data/uploads/
-*.iml

@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#214b3a">
+  <title>Administración | Capilar & Ropa</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/config.js"></script>
+  <script type="module" src="/admin.js"></script>
+</head>
+<body class="admin-page">
+  <header class="admin-topbar"><a class="shop-logo" href="/"><span class="logo-stamp">C<span>&</span>R</span><span>CAPILAR <i>&</i> ROPA<small>ADMINISTRACIÓN</small></span></a><div class="admin-top-actions"><a href="/">Ver catálogo ↗</a><span id="adminIdentity" hidden></span><button id="signOutButton" class="small-button" hidden>Cerrar sesión</button></div></header>
+  <main class="admin-main">
+    <section id="loginView" class="login-card">
+      <div class="login-mark">CR</div><p class="kicker warm">ACCESO PRIVADO</p><h1>Panel de administración</h1><p class="subtle">Inicia sesión para gestionar inventario y ventas.</p>
+      <div id="loginMessage" class="notice" hidden></div>
+      <form id="loginForm" class="stack-form"><label>Correo electrónico<input id="loginEmail" type="email" autocomplete="username" required></label><label>Contraseña<input id="loginPassword" type="password" autocomplete="current-password" required></label><button class="primary-button" type="submit">Iniciar sesión <span>→</span></button></form>
+      <a class="back-link" href="/">← Volver al catálogo</a>
+    </section>
+
+    <section id="adminView" hidden>
+      <div class="admin-heading"><div><p class="kicker warm">RESUMEN GENERAL</p><h1>Panel de administración</h1><p class="subtle">Control de productos y actividad de la tienda.</p></div><button class="primary-button" data-open-panel="salesPanel">Registrar una venta <span>→</span></button></div>
+      <nav class="admin-tabs" aria-label="Secciones"><button class="tab-button is-current" data-open-panel="dashboardPanel">Resumen</button><button class="tab-button" data-open-panel="productsPanel">Inventario</button><button class="tab-button" data-open-panel="salesPanel">Ventas</button></nav>
+
+      <section id="dashboardPanel" class="admin-panel">
+        <div class="metric-grid"><article class="metric-card"><span>Productos</span><b id="metricProducts">0</b><small>referencias activas</small></article><article class="metric-card"><span>Unidades disponibles</span><b id="metricStock">0</b><small>unidades en inventario</small></article><article class="metric-card"><span>Ventas registradas</span><b id="metricSales">0</b><small>comprobantes guardados</small></article><article class="metric-card revenue-metric"><span>Ingresos acumulados</span><b id="metricRevenue">$ 0</b><small>suma de ventas</small></article></div>
+        <div class="admin-columns"><section class="admin-card"><div class="card-heading"><div><p class="kicker warm">ATENCIÓN</p><h2>Stock bajo</h2></div><span class="card-number" id="lowStockCount">0</span></div><div id="lowStockList" class="simple-list"></div></section><section class="admin-card"><div class="card-heading"><div><p class="kicker warm">ACTIVIDAD RECIENTE</p><h2>Últimas ventas</h2></div><button class="text-button" data-open-panel="salesPanel">Ver todas</button></div><div id="recentSales" class="simple-list"></div></section></div>
+      </section>
+
+      <section id="productsPanel" class="admin-panel" hidden>
+        <section class="admin-card product-form-card"><div class="card-heading"><div><p class="kicker warm">NUEVO REGISTRO</p><h2>Agregar producto</h2></div></div><div id="productMessage" class="notice" hidden></div>
+          <form id="productForm" class="product-entry-form" enctype="multipart/form-data"><label>Nombre del producto<input name="nombre" maxlength="120" required placeholder="Ej. Shampoo hidratante"></label><label>Categoría<input name="categoria" maxlength="80" required placeholder="Ej. Cuidado capilar"></label><label>Precio (COP)<input name="precio" type="number" min="0.01" step="0.01" required placeholder="0"></label><label>Stock inicial<input name="stock" type="number" min="0" step="1" required placeholder="0"></label><label class="image-entry">Imagen del producto <span>OPCIONAL</span><input id="productImage" name="imagen" type="file" accept="image/png,image/jpeg,image/webp,image/gif"><small>JPG, PNG, WEBP o GIF · máximo 5 MB</small><img id="productPreview" class="admin-image-preview" alt="Vista previa" hidden></label><button class="primary-button entry-submit" type="submit">Guardar producto <span>→</span></button></form>
+        </section>
+        <section class="admin-card"><div class="card-heading"><div><p class="kicker warm">BASE DE DATOS</p><h2>Productos registrados</h2></div></div><div class="table-scroll"><table class="admin-table"><thead><tr><th>Producto</th><th>Categoría</th><th>Precio</th><th>Stock</th></tr></thead><tbody id="inventoryRows"></tbody></table></div></section>
+      </section>
+
+      <section id="salesPanel" class="admin-panel" hidden>
+        <section class="admin-card"><div class="card-heading"><div><p class="kicker warm">NUEVA VENTA</p><h2>Registrar venta</h2></div></div><div id="saleMessage" class="notice" hidden></div><form id="saleForm" class="sale-form"><label>Producto<select id="saleProduct" required></select></label><label>Cantidad<input id="saleQuantity" type="number" min="1" step="1" required value="1"></label><button class="primary-button" type="submit">Confirmar venta <span>→</span></button></form></section>
+        <section class="admin-card"><div class="card-heading"><div><p class="kicker warm">HISTORIAL</p><h2>Ventas registradas</h2></div></div><div class="table-scroll"><table class="admin-table"><thead><tr><th>Factura</th><th>Fecha</th><th>Producto</th><th>Cantidad</th><th>Total</th></tr></thead><tbody id="salesRows"></tbody></table></div></section>
+      </section>
+    </section>
+  </main>
+  <div id="invoiceOverlay" class="invoice-overlay" hidden><article id="invoicePaper" class="invoice-paper"><div class="invoice-bar"><button id="closeInvoice" class="text-button">← Volver a ventas</button><button id="printInvoice" class="primary-button">Imprimir</button></div><div class="invoice-head"><div class="shop-logo"><span class="logo-stamp">C<span>&</span>R</span><span>CAPILAR <i>&</i> ROPA<small>COMPROBANTE DE VENTA</small></span></div><div class="invoice-ref"><small>FACTURA</small><b id="invoiceNumber">V-000000</b><span id="invoiceDate"></span></div></div><hr><p class="kicker warm">DETALLE DE LA VENTA</p><div id="invoiceLine" class="invoice-line"></div><div class="invoice-total"><span>Total pagado</span><b id="invoiceTotal"></b><small>Valor expresado en pesos colombianos (COP)</small></div><p class="invoice-thanks">Gracias por tu compra.</p></article></div>
+</body>
+</html>

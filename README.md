@@ -1,40 +1,29 @@
-# Capilar y Ropa — Control de inventario
+﻿# Capilar & Ropa
 
-Aplicación web en Java con una vitrina pública de productos y un área privada de administración. La vitrina tiene búsqueda, filtro por categoría, vista de tarjetas y tabla. El administrador consulta el panel, registra productos y ventas, y ve/imprime una factura por venta. Cada venta revisa el stock disponible con bloqueo transaccional y descuenta las unidades; el historial y las facturas se guardan en una base de datos H2 local persistente, dentro de `data/`.
+Catálogo público y panel de administración para productos, inventario, ventas y facturas. La publicación se hace con GitHub + Vercel + Supabase, sin contenedores.
 
-## Requisitos
+## Publicación
 
-- Java 17 o superior
-- Maven 3.6.3 o superior
+1. Conecta el repositorio `ulnexus1102007-bit/capilar-y-ropa` a Vercel. La configuración de `vercel.json` publica los archivos estáticos de `public/`.
+2. Crea un proyecto Supabase y aplica `supabase/migrations/20261130000000_initial_schema.sql` desde el SQL Editor, o enlaza el proyecto con Supabase CLI y ejecuta `supabase db push`.
+3. En Vercel, define `SUPABASE_URL` y `SUPABASE_PUBLISHABLE_KEY` como variables de entorno para Production, Preview y Development. También se admite `SUPABASE_ANON_KEY` si el proyecto usa las claves heredadas. No configures la `service_role` en el navegador ni en variables públicas.
+4. Despliega en Vercel. El build genera `public/config.js` a partir de esas variables; ese archivo está ignorado por Git.
+5. Crea el usuario administrador en Supabase Auth (correo y contraseña). Después, en SQL Editor, asígnale acceso ejecutando:
 
-## Ejecutar
+```sql
+insert into public.admin_users (user_id)
+select id from auth.users where email = 'correo-del-admin@ejemplo.com'
+on conflict (user_id) do nothing;
+```
 
-Desde esta carpeta, en PowerShell:
+El panel queda en `/admin`. La tienda pública muestra productos con stock disponible; el panel registra artículos, sube sus fotos al bucket público `productos`, registra ventas, descuenta el stock de forma atómica y permite consultar e imprimir facturas.
+
+## Desarrollo local Java
+
+También se conserva el modo local original. Requiere Java 17+ y Maven 3.6.3+:
 
 ```powershell
 mvn spring-boot:run
 ```
 
-Después abre <http://localhost:8080> para ver el catálogo público. El panel privado del administrador está en <http://localhost:8080/admin>.
-
-El acceso inicial es `admin` con contraseña `Admin123!`. Antes de usarlo fuera de tu computadora, define credenciales propias en PowerShell y vuelve a iniciar la aplicación:
-
-```powershell
-$env:APP_USER = "tu_usuario"
-$env:APP_PASSWORD = "tu_contraseña"
-mvn spring-boot:run
-```
-
-Los datos se mantienen al cerrar la aplicación y se guardan en `data/inventario.mv.db`.
-
-## Desplegar en Vercel
-
-El archivo `Dockerfile.vercel` empaqueta la aplicación Java para Vercel. Configura `SUPABASE_DB_URL` con la cadena PostgreSQL de Supabase, `SUPABASE_URL` y `SUPABASE_SERVICE_ROLE_KEY` para guardar las fotos en Supabase Storage. El bucket público `productos` se crea al iniciar si todavía no existe. Define `APP_USER` y `APP_PASSWORD` con credenciales propias antes del despliegue. Guarda las claves únicamente como variables de entorno privadas en Vercel.
-
-Desde esta carpeta, con Vercel CLI autenticado y el proyecto enlazado:
-
-```powershell
-vercel deploy --prod
-```
-
-En producción, PostgreSQL y las sesiones JDBC conservan el inventario, las ventas y el inicio de sesión entre instancias. Las fotos se guardan en Storage y cada producto conserva la URL de su imagen.
+Abre `http://localhost:8080`. Este modo usa H2 local; el despliegue estático de Vercel usa Supabase.

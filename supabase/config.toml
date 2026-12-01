@@ -1,0 +1,4 @@
+project_id = "capilar-y-ropa"
+
+[db.migrations]
+enabled = true

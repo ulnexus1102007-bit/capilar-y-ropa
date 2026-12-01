@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#214b3a">
+  <meta name="description" content="Descubre productos de cuidado capilar y ropa de Capilar & Ropa.">
+  <title>Capilar & Ropa — catálogo</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/config.js"></script>
+  <script type="module" src="/app.js"></script>
+</head>
+<body class="shop-page">
+  <header class="shop-nav">
+    <a class="shop-logo" href="/"><span class="logo-stamp">C<span>&</span>R</span><span>CAPILAR <i>&</i> ROPA<small>BEAUTY · STYLE · DAILY</small></span></a>
+    <nav><a class="nav-current" href="#coleccion">Colección</a><a class="nav-admin" href="/admin">Administrar tienda ↗</a></nav>
+  </header>
+  <main>
+    <section class="shop-hero">
+      <div class="hero-copy"><p class="kicker"><i></i> UNA TIENDA, MUCHAS FORMAS DE SER</p><h1>Tu rutina.<br><em>Tu estilo.</em></h1><p class="hero-blurb">Encuentra esos pequeños favoritos que hacen que cada día se sienta un poco más tuyo.</p><a class="hero-button" href="#coleccion">Explorar productos <span>↓</span></a></div>
+      <div class="hero-visual" aria-hidden="true"><div class="hero-sun"></div><div class="hero-arch"><div class="hero-bottle"><b>CR</b></div><div class="hero-fabric"></div></div><span class="hero-seal">ELIGE<br>LO QUE<br>TE MUEVE</span><span class="hero-note">CUIDADO + ESTILO<br><b>EN EQUILIBRIO</b></span></div>
+      <div class="hero-baseline"><span>01 / DESCUBRE</span><span>HECHO PARA TU DÍA A DÍA</span></div>
+    </section>
+
+    <section class="shop-collection" id="coleccion">
+      <div class="section-intro"><div><p class="kicker warm">LA COLECCIÓN</p><h2>Encuentra tu próximo <em>favorito</em></h2><p>Productos seleccionados para acompañar tu día.</p></div><div class="shop-stats"><div><b id="productCount">—</b><small>PRODUCTOS</small></div><i></i><div><b id="categoryCount">—</b><small>CATEGORÍAS</small></div></div></div>
+      <div id="catalogMessage" class="notice" hidden></div>
+      <form id="catalogFilters" class="shop-filters">
+        <label class="search-input"><span>⌕</span><input id="searchProducts" type="search" placeholder="Busca por producto o categoría" aria-label="Buscar productos"></label>
+        <label class="category-input"><small>Categoría</small><select id="categoryFilter"><option value="">Todas</option></select></label>
+        <button class="filter-button" type="submit">Buscar <span>→</span></button>
+        <div class="view-toggle" role="group" aria-label="Vista del catálogo"><button type="button" class="view-choice is-active" data-view="cards" aria-label="Vista de tarjetas" aria-pressed="true">▦</button><button type="button" class="view-choice" data-view="table" aria-label="Vista de tabla" aria-pressed="false">☷</button></div>
+      </form>
+      <div class="result-line"><span><b id="visibleCount">0</b> productos disponibles</span><span><i class="online-dot"></i> Disponibilidad actualizada</span></div>
+      <div id="productCards" class="product-grid"></div>
+      <div id="productTable" class="shop-table-wrap" hidden><table class="shop-table"><thead><tr><th>Producto</th><th>Categoría</th><th>Disponibilidad</th><th class="align-end">Precio (COP)</th></tr></thead><tbody id="productRows"></tbody></table></div>
+      <div id="emptyCatalog" class="empty-catalog" hidden><span>✳</span><h3>No encontramos productos</h3><p>Prueba con otra búsqueda o categoría.</p><button type="button" id="clearFilters" class="link-button">Ver toda la colección</button></div>
+    </section>
+    <section class="shop-note"><span class="note-spark">✳</span><div><p class="kicker warm">UN DETALLE PARA TI</p><h2>Lo cotidiano también<br><em>puede sentirse especial.</em></h2></div><p>Consulta con nuestro equipo sobre tallas, tonos y disponibilidad en tienda.</p></section>
+  </main>
+  <footer class="shop-footer"><a class="shop-logo footer-logo" href="/"><span class="logo-stamp">C<span>&</span>R</span><span>CAPILAR <i>&</i> ROPA<small>BEAUTY · STYLE · DAILY</small></span></a><span>Una selección para sentirte bien, todos los días.</span><a href="/admin">Administrar tienda ↗</a></footer>
+</body>
+</html>
