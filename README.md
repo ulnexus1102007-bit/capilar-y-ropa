@@ -26,3 +26,15 @@ mvn spring-boot:run
 ```
 
 Los datos se mantienen al cerrar la aplicación y se guardan en `data/inventario.mv.db`.
+
+## Desplegar en Vercel
+
+El archivo `Dockerfile.vercel` empaqueta la aplicación Java para Vercel. En el proyecto de Vercel conecta una base de datos PostgreSQL de Neon y define `APP_USER` y `APP_PASSWORD` con credenciales propias antes del despliegue de producción. La conexión `DATABASE_URL` de Neon se adapta automáticamente a JDBC y PostgreSQL.
+
+Desde esta carpeta, con Vercel CLI autenticado y el proyecto enlazado:
+
+```powershell
+vercel deploy --prod
+```
+
+En Vercel, la base de datos y las sesiones se comparten entre instancias para conservar el inventario, las ventas y el inicio de sesión.

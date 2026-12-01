@@ -3,3 +3,6 @@ data/*.mv.db
 data/*.trace.db
 .idea/
 *.iml
+
+.vercel
+.env*
