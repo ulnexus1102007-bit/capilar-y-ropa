@@ -1,5 +1,6 @@
 .git
 .vercel
+.env*
 target
 data
 src
