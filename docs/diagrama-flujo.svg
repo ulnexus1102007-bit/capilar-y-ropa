@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="1180" viewBox="0 0 1400 1180" role="img" aria-labelledby="title desc">
+  <title id="title">Diagrama de flujo de Capilar y Ropa</title>
+  <desc id="desc">Flujos del catálogo público y del panel de administración con Supabase.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="strokeWidth"><path d="M0 0 10 5 0 10z" fill="#52638e"/></marker>
+    <filter id="shadow" x="-15%" y="-15%" width="130%" height="140%"><feDropShadow dx="0" dy="5" stdDeviation="7" flood-color="#203b32" flood-opacity=".08"/></filter>
+    <style>
+      text{font-family:Arial,Helvetica,sans-serif;fill:#203b32}
+      .title{font-size:36px;font-weight:800;letter-spacing:1px;fill:#52638e}
+      .subtitle{font-size:19px;fill:#557078}
+      .section{font-size:17px;font-weight:700;letter-spacing:2px;fill:#a66f56}
+      .node{filter:url(#shadow);stroke:#e0e4dc;stroke-width:1.5}
+      .label{font-size:17px;font-weight:700}
+      .small{font-size:14px;fill:#697a72}
+      .arrow{fill:none;stroke:#52638e;stroke-width:3;stroke-dasharray:3 7;stroke-linecap:round;marker-end:url(#arrow)}
+      .yesno{font-size:13px;font-weight:700;fill:#52638e}
+    </style>
+  </defs>
+  <rect width="1400" height="1180" rx="28" fill="#f4f3ef"/>
+  <text x="700" y="57" text-anchor="middle" class="title">DIAGRAMA DE FLUJO</text>
+  <text x="700" y="87" text-anchor="middle" class="subtitle">Tienda Capilar &amp; Ropa · catálogo, inventario y ventas</text>
+
+  <rect x="38" y="120" width="1324" height="310" rx="20" fill="#e8f2ec"/>
+  <text x="68" y="157" class="section">01 · RECORRIDO DEL CLIENTE</text>
+  <rect x="72" y="218" width="190" height="92" rx="46" fill="#55b99a" class="node"/>
+  <text x="167" y="257" text-anchor="middle" class="label" fill="#fff">Entra a la tienda</text>
+  <text x="167" y="280" text-anchor="middle" class="small" fill="#effaf5">Cliente</text>
+  <path d="M262 264h61" class="arrow"/>
+  <rect x="330" y="218" width="215" height="92" rx="14" fill="#fff" class="node"/>
+  <text x="437" y="257" text-anchor="middle" class="label">Catálogo público</text>
+  <text x="437" y="280" text-anchor="middle" class="small">Publicado en Vercel</text>
+  <path d="M545 264h55" class="arrow"/>
+  <rect x="607" y="218" width="240" height="92" rx="14" fill="#fff" class="node"/>
+  <text x="727" y="253" text-anchor="middle" class="label">Consulta productos</text>
+  <text x="727" y="278" text-anchor="middle" class="small">Supabase muestra los que tienen stock</text>
+  <path d="M847 264h47" class="arrow"/>
+  <polygon points="982,202 1070,264 982,326 894,264" fill="#f2ce42" class="node"/>
+  <text x="982" y="258" text-anchor="middle" class="label">¿Cómo quiere</text>
+  <text x="982" y="280" text-anchor="middle" class="label">verlos?</text>
+  <path d="M1070 248h38v-46h33" class="arrow"/>
+  <text x="1090" y="188" class="yesno">VISTA 1</text>
+  <rect x="1149" y="166" width="178" height="72" rx="13" fill="#fff" class="node"/>
+  <text x="1238" y="196" text-anchor="middle" class="label">Tarjetas</text>
+  <text x="1238" y="217" text-anchor="middle" class="small">con fotos y precios</text>
+  <path d="M1070 280h38v48h33" class="arrow"/>
+  <text x="1090" y="351" class="yesno">VISTA 2</text>
+  <rect x="1149" y="291" width="178" height="72" rx="13" fill="#fff" class="node"/>
+  <text x="1238" y="321" text-anchor="middle" class="label">Tabla</text>
+  <text x="1238" y="342" text-anchor="middle" class="small">de productos</text>
+
+  <rect x="38" y="452" width="1324" height="690" rx="20" fill="#eeeef6"/>
+  <text x="68" y="490" class="section">02 · RECORRIDO DEL ADMINISTRADOR</text>
+  <rect x="72" y="535" width="170" height="78" rx="14" fill="#fff" class="node"/>
+  <text x="157" y="570" text-anchor="middle" class="label">Abre /admin</text>
+  <text x="157" y="591" text-anchor="middle" class="small">Panel privado</text>
+  <path d="M242 574h42" class="arrow"/>
+  <rect x="289" y="535" width="206" height="78" rx="14" fill="#fff" class="node"/>
+  <text x="392" y="570" text-anchor="middle" class="label">Ingresa sus datos</text>
+  <text x="392" y="591" text-anchor="middle" class="small">Correo y contraseña</text>
+  <path d="M495 574h42" class="arrow"/>
+  <rect x="542" y="535" width="202" height="78" rx="14" fill="#fff" class="node"/>
+  <text x="643" y="570" text-anchor="middle" class="label">Supabase Auth</text>
+  <text x="643" y="591" text-anchor="middle" class="small">Valida la cuenta</text>
+  <path d="M744 574h35" class="arrow"/>
+  <polygon points="863,515 949,574 863,633 777,574" fill="#f2ce42" class="node"/>
+  <text x="863" y="569" text-anchor="middle" class="label">¿Es admin?</text>
+  <path d="M949 558h37v-21h31" class="arrow"/>
+  <text x="963" y="525" class="yesno">SÍ</text>
+  <rect x="1022" y="523" width="230" height="82" rx="14" fill="#5969a9" class="node"/>
+  <text x="1137" y="560" text-anchor="middle" class="label" fill="#fff">Dashboard</text>
+  <text x="1137" y="583" text-anchor="middle" font-size="14" fill="#e7eaf7">Inventario · ventas · alertas</text>
+  <path d="M863 633v42" class="arrow"/>
+  <text x="879" y="661" class="yesno">NO</text>
+  <rect x="779" y="680" width="168" height="58" rx="29" fill="#d7d1eb" class="node"/>
+  <text x="863" y="715" text-anchor="middle" class="label">Acceso denegado</text>
+
+  <path d="M1090 605v50H397v66" class="arrow"/>
+  <path d="M1190 605v116" class="arrow"/>
+  <rect x="141" y="735" width="512" height="76" rx="15" fill="#55b99a" class="node"/>
+  <text x="397" y="770" text-anchor="middle" class="label" fill="#fff">PRODUCTOS E IMÁGENES</text>
+  <text x="397" y="793" text-anchor="middle" font-size="14" fill="#effaf5">Registra nombre, categoría, precio, stock y foto</text>
+  <rect x="690" y="735" width="512" height="76" rx="15" fill="#e1a982" class="node"/>
+  <text x="946" y="770" text-anchor="middle" class="label">VENTAS Y FACTURAS</text>
+  <text x="946" y="793" text-anchor="middle" class="small">Registra una venta desde el inventario</text>
+
+  <path d="M397 811v46" class="arrow"/>
+  <rect x="181" y="864" width="432" height="78" rx="14" fill="#fff" class="node"/>
+  <text x="397" y="899" text-anchor="middle" class="label">Supabase guarda producto y foto</text>
+  <text x="397" y="922" text-anchor="middle" class="small">PostgreSQL + Storage</text>
+
+  <path d="M946 811v38" class="arrow"/>
+  <polygon points="946,844 1042,903 946,962 850,903" fill="#f2ce42" class="node"/>
+  <text x="946" y="899" text-anchor="middle" class="label">¿Alcanza</text>
+  <text x="946" y="920" text-anchor="middle" class="label">el stock?</text>
+  <path d="M850 903h-80v55" class="arrow"/>
+  <text x="794" y="892" class="yesno">NO</text>
+  <rect x="680" y="964" width="180" height="60" rx="30" fill="#d7d1eb" class="node"/>
+  <text x="770" y="1000" text-anchor="middle" class="label">Venta rechazada</text>
+  <path d="M1042 903h35v55" class="arrow"/>
+  <text x="1053" y="892" class="yesno">SÍ</text>
+  <rect x="1080" y="964" width="230" height="60" rx="13" fill="#fff" class="node"/>
+  <text x="1195" y="990" text-anchor="middle" class="label">Guarda venta</text>
+  <text x="1195" y="1011" text-anchor="middle" class="small">y descuenta existencias</text>
+  <path d="M1195 1024v35" class="arrow"/>
+  <rect x="1080" y="1066" width="230" height="54" rx="27" fill="#d7d1eb" class="node"/>
+  <text x="1195" y="1099" text-anchor="middle" class="label">Consulta / imprime factura</text>
+  <text x="700" y="1100" text-anchor="middle" class="small">El stock se valida y actualiza en una sola operación segura.</text>
+</svg>

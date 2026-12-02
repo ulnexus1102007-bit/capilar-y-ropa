@@ -4,36 +4,7 @@ Catálogo público y panel de administración para productos, inventario, ventas
 
 ## Diagrama de flujo
 
-### Recorrido del cliente
-
-```mermaid
-flowchart LR
-    A[Cliente] --> B[Abre el catálogo]
-    B --> C[Supabase entrega productos disponibles]
-    C --> D[Busca o filtra]
-    D --> E{Elige una vista}
-    E --> F[Tarjetas con fotos]
-    E --> G[Tabla de productos]
-```
-
-### Recorrido del administrador
-
-```mermaid
-flowchart TD
-    A[Abre /admin] --> B[Ingresa correo y contraseña]
-    B --> C[Supabase Auth valida la cuenta]
-    C --> D{¿Tiene permiso de administrador?}
-    D -->|No| E[Se muestra acceso denegado]
-    D -->|Sí| F[Entra al panel y dashboard]
-    F --> G[Registra producto y foto]
-    G --> H[(Supabase guarda producto e imagen)]
-    F --> I[Registra una venta]
-    I --> J{¿Hay suficiente stock?}
-    J -->|No| K[La venta se rechaza]
-    J -->|Sí| L[Guarda venta y descuenta stock]
-    L --> M[Consulta o imprime la factura]
-    L --> N[(Supabase guarda la venta y el stock actualizado)]
-```
+![Diagrama visual del flujo de clientes, administración, inventario y ventas](docs/diagrama-flujo.svg)
 
 ## Cuerpo de la aplicación
 
