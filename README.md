@@ -2,6 +2,71 @@
 
 Catálogo público y panel de administración para productos, inventario, ventas y facturas. La publicación se hace con GitHub + Vercel + Supabase, sin contenedores.
 
+## Diagrama de flujo
+
+```mermaid
+flowchart TD
+    A[Cliente] --> B[Catálogo en Vercel]
+    B --> C[Consulta productos disponibles]
+    C --> D[(Supabase: PostgreSQL)]
+    B --> E[Busca y filtra por categoría]
+    E --> F[Ve productos en tarjetas o tabla]
+    G[Administrador] --> H[Panel /admin]
+    H --> I[Inicio de sesión con correo y contraseña]
+    I --> J{¿Tiene permisos de administrador?}
+    J -- No --> K[Acceso denegado]
+    J -- Sí --> L[Dashboard e inventario]
+    L --> M[Crear producto y subir imagen]
+    M --> N[(Supabase Storage: fotos)]
+    M --> D
+    L --> O[Registrar venta]
+    O --> P[Validar y descontar stock de forma atómica]
+    P --> D
+    O --> Q[Guardar venta y generar factura]
+    Q --> D
+    Q --> R[Consultar o imprimir factura]
+```
+
+## Cuerpo de la aplicación
+
+### Catálogo público
+
+- Portada visual de la tienda Capilar & Ropa.
+- Productos disponibles con foto, nombre, categoría y precio.
+- Búsqueda por nombre y filtro por categoría.
+- Vista en tarjetas o tabla, adaptable a celular y computador.
+- Solo muestra productos que tienen unidades en stock.
+
+### Panel de administración (`/admin`)
+
+- Inicio de sesión con correo y contraseña de Supabase Auth.
+- Dashboard con cantidad de productos, unidades en stock, ventas, ingresos y alertas de bajo inventario.
+- Formulario para registrar productos con nombre, categoría, precio, cantidad e imagen.
+- Tabla de inventario con fotos y existencias.
+- Registro de ventas con validación de stock en la interfaz y en la base de datos.
+- Historial de ventas y facturas consultables e imprimibles.
+
+### Dónde se guardan los datos
+
+- **Supabase PostgreSQL:** productos, existencias, usuarios administradores y ventas.
+- **Supabase Storage:** imágenes de productos.
+- **Vercel:** publica la interfaz web.
+- **GitHub:** guarda el código fuente del proyecto.
+
+El control de acceso se aplica en Supabase mediante políticas de seguridad (RLS). La venta se registra en una función de base de datos que bloquea la fila del producto, valida las existencias y descuenta el stock en una sola operación.
+
+### Archivos principales
+
+| Archivo o carpeta | Contenido |
+| --- | --- |
+| `public/index.html` | Catálogo público |
+| `public/admin.html` | Panel de administración |
+| `public/app.js` y `public/admin.js` | Interacción del catálogo y del panel |
+| `public/style.css` | Diseño adaptable |
+| `supabase/migrations/` | Tablas, permisos, almacenamiento y lógica de ventas |
+| `vercel.json` | Configuración de publicación en Vercel |
+| `scripts/build-vercel.mjs` | Genera la configuración pública de Supabase durante la compilación |
+
 ## Publicación
 
 1. Conecta el repositorio `ulnexus1102007-bit/capilar-y-ropa` a Vercel. La configuración de `vercel.json` publica los archivos estáticos de `public/`.
