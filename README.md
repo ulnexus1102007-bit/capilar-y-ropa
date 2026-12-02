@@ -4,27 +4,35 @@ Catálogo público y panel de administración para productos, inventario, ventas
 
 ## Diagrama de flujo
 
+### Recorrido del cliente
+
+```mermaid
+flowchart LR
+    A[Cliente] --> B[Abre el catálogo]
+    B --> C[Supabase entrega productos disponibles]
+    C --> D[Busca o filtra]
+    D --> E{Elige una vista}
+    E --> F[Tarjetas con fotos]
+    E --> G[Tabla de productos]
+```
+
+### Recorrido del administrador
+
 ```mermaid
 flowchart TD
-    A[Cliente] --> B[Catálogo en Vercel]
-    B --> C[Consulta productos disponibles]
-    C --> D[(Supabase: PostgreSQL)]
-    B --> E[Busca y filtra por categoría]
-    E --> F[Ve productos en tarjetas o tabla]
-    G[Administrador] --> H[Panel /admin]
-    H --> I[Inicio de sesión con correo y contraseña]
-    I --> J{¿Tiene permisos de administrador?}
-    J -- No --> K[Acceso denegado]
-    J -- Sí --> L[Dashboard e inventario]
-    L --> M[Crear producto y subir imagen]
-    M --> N[(Supabase Storage: fotos)]
-    M --> D
-    L --> O[Registrar venta]
-    O --> P[Validar y descontar stock de forma atómica]
-    P --> D
-    O --> Q[Guardar venta y generar factura]
-    Q --> D
-    Q --> R[Consultar o imprimir factura]
+    A[Abre /admin] --> B[Ingresa correo y contraseña]
+    B --> C[Supabase Auth valida la cuenta]
+    C --> D{¿Tiene permiso de administrador?}
+    D -->|No| E[Se muestra acceso denegado]
+    D -->|Sí| F[Entra al panel y dashboard]
+    F --> G[Registra producto y foto]
+    G --> H[(Supabase guarda producto e imagen)]
+    F --> I[Registra una venta]
+    I --> J{¿Hay suficiente stock?}
+    J -->|No| K[La venta se rechaza]
+    J -->|Sí| L[Guarda venta y descuenta stock]
+    L --> M[Consulta o imprime la factura]
+    L --> N[(Supabase guarda la venta y el stock actualizado)]
 ```
 
 ## Cuerpo de la aplicación
